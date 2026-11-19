@@ -1,5 +1,9 @@
 [
   [
+    "2026-11-18",
+    "New documentations: <a href='/clutter18/'>Clutter 18</a>, <a href='/cogl18/'>Cogl 18</a>, <a href='/meta18/'>Mutter 18</a>, <a href='/mtk18/'>Mtk 18</a>, <a href='/shell18/'>Shell 18 (GNOME 50)</a>, <a href='/st18/'>St 18 (GNOME 50)</a>, <a href='/clutter51/'>Clutter 51</a>, <a href='/cogl51/'>Cogl 51</a>, <a href='/meta51/'>Mutter 51</a>, <a href='/mtk51/'>Mtk 51</a>, <a href='/shell51/'>Shell 51 (GNOME 51)</a>, <a href='/st51/'>St 51 (GNOME 51)</a>"
+  ],
+  [
     "2025-07-31",
     "New documentations: <a href='/clutter17/'>Clutter 17</a>, <a href='/cogl17/'>Cogl 17</a>, <a href='/meta17/'>Mutter 17</a>, <a href='/mtk17/'>Mtk 17</a>, <a href='/shell17/'>Shell 17 (GNOME 49)</a>, <a href='/st17/'>St 17 (GNOME 49)</a>, <a href='/gly1/'>Glycin 1</a>, <a href='/tsparql30/'>TinySPARQL 3.0</a>"
   ],

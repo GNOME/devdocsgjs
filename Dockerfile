@@ -1,5 +1,5 @@
 # We bump this each release to fetch the latest stable GIRs
-FROM registry.fedoraproject.org/fedora:43 AS build
+FROM registry.fedoraproject.org/fedora:45 AS build
 
 ENV LANG=C.UTF-8
 
@@ -16,12 +16,12 @@ RUN dnf install -y 'dnf-command(builddep)' @development-tools bzip2 gcc-c++ \
         gtksourceview{3,4,5}-devel libgtop2-devel gupnp{,-dlna,-av}-devel \
         harfbuzz-devel ibus-devel javascriptcoregtk6.0-devel keybinder3-devel \
         libappindicator-gtk3-devel libadwaita-devel libappstream-glib-devel \
-        libdex-devel libgcab1-devel libgdata-devel libgda-devel libgda5-devel \
+        libdex-devel libgcab1-devel libgda-devel libgda5-devel \
         libgudev-devel libgweather4-devel libgxps-devel libhandy1-devel \
         libmanette-devel libnma{,-gtk4}-devel libnotify-devel libpanel-devel \
         libpeas{,1}-devel libportal{,-gtk3,-gtk4}-devel librsvg2-devel \
         libsecret-devel libshumate-devel libsoup{,3}-devel libspelling-devel \
-        mutter pango-devel polkit-devel poppler-glib-devel rest{,0.7}-devel \
+        mutter mutter-devel pango-devel polkit-devel poppler-glib-devel rest{,0.7}-devel \
         telepathy-glib-devel tinysparql-devel udisks-devel upower-devel \
         vte{,291,291-gtk4}-devel webkit2gtk4.1-devel webkitgtk6.0 \
         wireplumber-devel && \
@@ -46,6 +46,8 @@ COPY lib/docs/scrapers/gnome/girs/mutter-14 /usr/lib64/mutter-14
 COPY lib/docs/scrapers/gnome/girs/mutter-15 /usr/lib64/mutter-15
 COPY lib/docs/scrapers/gnome/girs/mutter-16 /usr/lib64/mutter-16
 COPY lib/docs/scrapers/gnome/girs/mutter-17 /usr/lib64/mutter-17
+COPY lib/docs/scrapers/gnome/girs/mutter-18 /usr/lib64/mutter-18
+COPY lib/docs/scrapers/gnome/girs/mutter-51 /usr/lib64/mutter-51
 
 # Install the latest gobject-introspection
 RUN git clone https://gitlab.gnome.org/GNOME/gobject-introspection.git \
@@ -59,10 +61,10 @@ RUN git clone https://gitlab.gnome.org/GNOME/gobject-introspection.git \
     meson install -C _build
 ENV G_IR_DOC_TOOL=/usr/local/bin/g-ir-doc-tool
 
-# Install ruby-3.2.2
-RUN curl -Os http://ftp.ruby-lang.org/pub/ruby/3.2/ruby-3.2.2.tar.gz && \
-    tar -xvzf ruby-3.2.2.tar.gz && \
-    cd ruby-3.2.2 && \
+# Install ruby-3.4.13
+RUN curl -Os http://ftp.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz && \
+    tar -xvzf ruby-3.4.13.tar.gz && \
+    cd ruby-3.4.13 && \
     ./configure --prefix=/usr/local && \
     make && \
     make install
@@ -100,7 +102,9 @@ RUN bundle exec thor gir:generate_all /usr/share/gir-1.0 && \
     bundle exec thor gir:generate_all /usr/lib64/mutter-14 && \
     bundle exec thor gir:generate_all /usr/lib64/mutter-15 && \
     bundle exec thor gir:generate_all /usr/lib64/mutter-16 && \
-    bundle exec thor gir:generate_all /usr/lib64/mutter-17
+    bundle exec thor gir:generate_all /usr/lib64/mutter-17 && \
+    bundle exec thor gir:generate_all /usr/lib64/mutter-18 && \
+    bundle exec thor gir:generate_all /usr/lib64/mutter-51
 
 # Build docsets
 #
@@ -121,7 +125,7 @@ RUN echo adw1 appindicator301 appstreamglib10 atk10 atspi20 cairo10 \
         granite10 graphene10 grl03 grlnet03 grlpls03 gsk40 gsound10 gspell1 \
         gssdp12 gssdp16 gst10 gstallocators10 gstapp10 gstaudio10 \
         gstbadaudio10 gstbase10 gstcheck10 gstcodecs10 gstcontroller10 gstgl10 \
-        gstinsertbin10 gstmpegts10 gstnet1 gstpbutils10 gstplayer10 gstrtp10 \
+        gstinsertbin10 gstmpegts10 gstnet10 gstpbutils10 gstplayer10 gstrtp10 \
         gstrtsp10 gstsdp10 gsttag10 gstvideo10 gstvulkan10 gstwebrtc10 \
         gtk20 gtk30 gtk40 gtkosxapplication10 gtksource30 gtksource4 \
         gtksource5 gtop20 gudev10 gupnp12 gupnp16 gupnpav10 gupnpdlna20 \
@@ -151,6 +155,8 @@ RUN echo adw1 appindicator301 appstreamglib10 atk10 atspi20 cairo10 \
         clutter15 cogl15 coglpango15 meta15 mtk15 shell15 st15 \
         clutter16 cogl16 meta16 mtk16 shell16 st16 \
         clutter17 cogl17 meta17 mtk17 shell17 st17 \
+        clutter18 cogl18 meta18 mtk18 shell18 st18 \
+        clutter51 cogl51 meta51 mtk51 shell51 st51 \
         | tr ' ' '\n' | xargs -L1 -P$(nproc) bundle exec thor docs:generate --force
 
 # Changes from Dockerfile-alpine:
@@ -159,7 +165,7 @@ RUN echo adw1 appindicator301 appstreamglib10 atk10 atspi20 cairo10 \
 # - Remove `thor docs:download --all` (performed in "build" stage)
 # - Remove `thor assets:compile` until we run in production mode (TODO)
 # - Fix permissions for "rbuser"
-FROM docker.io/library/ruby:3.2.2
+FROM docker.io/library/ruby:3.4.13
 
 ENV LANG=C.UTF-8
 ENV ENABLE_SERVICE_WORKER=true

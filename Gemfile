@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '3.2.2'
+ruby '3.4.13'
 
 gem 'activesupport', require: false
 gem 'html-pipeline'
@@ -49,7 +49,7 @@ group :docs do
 end
 
 group :test do
-  gem 'minitest'
+  gem 'minitest', '~> 5.25'
   gem 'rack-test', require: false
   gem 'rr', require: false
 end
