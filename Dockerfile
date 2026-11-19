@@ -59,10 +59,10 @@ RUN git clone https://gitlab.gnome.org/GNOME/gobject-introspection.git \
     meson install -C _build
 ENV G_IR_DOC_TOOL=/usr/local/bin/g-ir-doc-tool
 
-# Install ruby-3.2.2
-RUN curl -Os http://ftp.ruby-lang.org/pub/ruby/3.2/ruby-3.2.2.tar.gz && \
-    tar -xvzf ruby-3.2.2.tar.gz && \
-    cd ruby-3.2.2 && \
+# Install ruby-3.4.13
+RUN curl -Os http://ftp.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz && \
+    tar -xvzf ruby-3.4.13.tar.gz && \
+    cd ruby-3.4.13 && \
     ./configure --prefix=/usr/local && \
     make && \
     make install
@@ -159,7 +159,7 @@ RUN echo adw1 appindicator301 appstreamglib10 atk10 atspi20 cairo10 \
 # - Remove `thor docs:download --all` (performed in "build" stage)
 # - Remove `thor assets:compile` until we run in production mode (TODO)
 # - Fix permissions for "rbuser"
-FROM docker.io/library/ruby:3.2.2
+FROM docker.io/library/ruby:3.4.13
 
 ENV LANG=C.UTF-8
 ENV ENABLE_SERVICE_WORKER=true
